@@ -1,0 +1,2040 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A V </title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.classList.add('intro-active');
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'paper': '#E9E9E6',
+            'paper-alt': '#DFDFDA',
+            'ink': '#111111',
+            'ink-body': '#2A2A27',
+            'ink-muted': '#5C5C56',
+            'ink-line': 'rgba(17,17,17,0.2)',
+            'night': '#0F0F11',
+            'night-alt': '#1A1A1D',
+            'night-ink': '#E9E9E6',
+            'night-body': '#C6C6C1',
+            'night-muted': '#8C8C86',
+            'night-line': 'rgba(233,233,230,0.18)',
+            'champagne': '#D8BC86',
+            'success': '#10B981',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', '"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            'serif-editorial': ['"Playfair Display"', 'Georgia', 'serif'],
+            'body': ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+            'hand': ['"Caveat"', 'cursive'],
+          },
+          fontSize: {
+            'mega': ['clamp(64px, 14vw, 220px)', { lineHeight: '0.9', letterSpacing: '-0.04em', fontWeight: '600' }],
+            'display-xl': ['clamp(44px, 6.2vw, 96px)', { lineHeight: '0.96', letterSpacing: '-0.035em', fontWeight: '600' }],
+            'statement': ['clamp(28px, 4vw, 56px)', { lineHeight: '1.12', letterSpacing: '-0.025em', fontWeight: '500' }],
+            'caps': ['clamp(20px, 2.2vw, 32px)', { lineHeight: '1.15', letterSpacing: '0.08em', fontWeight: '500' }],
+            'lead': ['clamp(17px, 1.4vw, 21px)', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.3', letterSpacing: '0.08em', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    html, body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .ink-blend {
+      mix-blend-mode: difference;
+      color: #E9E9E6;
+    }
+    html.dark .ink-blend {
+      mix-blend-mode: normal;
+      color: #E9E9E6;
+    }
+    .hairline-b {
+      border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+    }
+    .hairline-t {
+      border-top: 1px solid rgba(17, 17, 17, 0.2);
+    }
+    html.dark .hairline-b {
+      border-bottom-color: rgba(233, 233, 230, 0.18);
+    }
+    html.dark .hairline-t {
+      border-top-color: rgba(233, 233, 230, 0.18);
+    }
+    .parallax-el {
+      will-change: transform, opacity;
+    }
+
+    /* Custom Liquid Ink Cursor */
+    html.ink-cur,
+    html.ink-cur * {
+      cursor: none !important;
+    }
+    html.ink-cur input,
+    html.ink-cur textarea,
+    html.ink-cur [contenteditable="true"] {
+      cursor: text !important;
+    }
+    .ink-cursor {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10000;
+      pointer-events: none;
+      mix-blend-mode: difference;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .ink-cursor.on {
+      opacity: 1;
+    }
+
+    /* Scroll-Scrubbed Intro Statement */
+    .intro-section {
+      position: relative;
+      height: 200vh;
+    }
+    @media (max-width: 600px) {
+      .intro-section {
+        height: 170vh;
+      }
+    }
+    .intro-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 60px clamp(20px, 4vw, 56px);
+    }
+    .intro-statement {
+      max-width: 27ch;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .intro-statement {
+        max-width: none;
+        text-align: left;
+      }
+    }
+    .intro-statement .w {
+      opacity: 0.14;
+      transition: opacity 0.25s linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-statement .w {
+        opacity: 1 !important;
+        transition: none;
+      }
+    }
+    .intro-progress {
+      position: absolute;
+      left: 50%;
+      bottom: calc(36px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: 120px;
+      height: 1px;
+      background: rgba(17, 17, 17, 0.2);
+    }
+    html.dark .intro-progress {
+      background: rgba(233, 233, 230, 0.18);
+    }
+    .intro-progress i {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      transform-origin: left;
+      transform: scaleX(var(--p, 0));
+    }
+    html.dark .intro-progress i {
+      background: #E9E9E6;
+    }
+
+    /* Full-Bleed Monumental Footer Wordmark */
+    .footer-end-wrap {
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+    }
+    .footer-end-wordmark {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(92px, 26.5vw, 430px);
+      line-height: 0.75;
+      letter-spacing: -0.045em;
+      text-transform: lowercase;
+      white-space: nowrap;
+      text-align: center;
+      margin-bottom: -0.055em;
+      color: rgba(17, 17, 17, 0.08);
+      pointer-events: none;
+    }
+    html.dark .footer-end-wordmark {
+      color: rgba(233, 233, 230, 0.075);
+    }
+
+    /* Manuscript Scroll (Horizontal Pinned Work Gallery) */
+    .manuscript-outer {
+      position: relative;
+      height: 400vh;
+    }
+    .manuscript-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .manuscript-track {
+      display: flex;
+      width: 400vw;
+      height: 100%;
+      will-change: transform;
+    }
+    .manuscript-panel {
+      width: 100vw;
+      height: 100%;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .manuscript-card {
+      will-change: transform;
+      transition: box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+    .manuscript-progress-track {
+      position: relative;
+      height: 1px;
+      flex: 1;
+      background: rgba(17, 17, 17, 0.18);
+      transition: background-color 0.3s ease;
+    }
+    html.dark .manuscript-progress-track {
+      background: rgba(233, 233, 230, 0.18);
+    }
+    .manuscript-progress-fill {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: background-color 0.3s ease;
+    }
+    html.dark .manuscript-progress-fill {
+      background: #D8BC86;
+    }
+    .manuscript-chrome {
+      color: #111111;
+      transition: color 0.3s ease;
+    }
+    html.dark .manuscript-chrome {
+      color: #E9E9E6;
+    }
+    .manuscript-chrome.is-inverted {
+      color: #E9E9E6;
+    }
+    .manuscript-chrome.is-inverted .manuscript-progress-track {
+      background: rgba(233, 233, 230, 0.22);
+    }
+    .manuscript-chrome.is-inverted .manuscript-progress-fill {
+      background: #D8BC86;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .manuscript-outer {
+        height: auto;
+      }
+      .manuscript-pin {
+        position: relative;
+        height: auto;
+        overflow: visible;
+      }
+      .manuscript-track {
+        width: 100%;
+        flex-direction: column;
+        transform: none !important;
+      }
+      .manuscript-panel {
+        width: 100%;
+        min-height: 85vh;
+      }
+      .manuscript-card {
+        transform: none !important;
+      }
+      .manuscript-chrome {
+        display: none;
+      }
+    }
+
+    /* Interactive Core Toolchain */
+    .stack-item:hover .stack-dot,
+    .stack-item.is-active .stack-dot {
+      background-color: #111111;
+    }
+    html.dark .stack-item:hover .stack-dot,
+    html.dark .stack-item.is-active .stack-dot {
+      background-color: #D8BC86;
+    }
+    .stack-item.is-active {
+      padding-left: 0.5rem;
+      border-bottom-color: #111111;
+      opacity: 1 !important;
+    }
+    html.dark .stack-item.is-active {
+      border-bottom-color: #D8BC86;
+    }
+
+    /* Hero Editorial Entrance */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .hero-reveal {
+      opacity: 0;
+      animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+    header {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
+    }
+    html.intro-active .hero-reveal {
+      animation: none;
+      opacity: 0;
+    }
+    html.intro-active header {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #hero-name-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.13em;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .hero-name-rest {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      line-height: 1.05;
+      vertical-align: baseline;
+      will-change: clip-path, opacity;
+    }
+    html.intro-active #hero-name-text:not(.intro-ready) {
+      opacity: 0;
+    }
+    html.intro-loading .hero-av-char {
+      display: inline-block;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      background-image:
+        linear-gradient(#111111, #111111),
+        linear-gradient(rgba(17, 17, 17, 0.16), rgba(17, 17, 17, 0.16));
+      background-repeat: no-repeat;
+      background-position: left center, left center;
+      background-size: var(--av-p, 0%) 100%, 100% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    html.dark.intro-loading .hero-av-char {
+      background-image:
+        linear-gradient(#E9E9E6, #E9E9E6),
+        linear-gradient(rgba(233, 233, 230, 0.16), rgba(233, 233, 230, 0.16));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html:not(.intro-active) .hero-reveal {
+        opacity: 1;
+        animation: none;
+      }
+      html:not(.intro-active) header {
+        opacity: 1;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink dark:bg-night dark:text-night-ink antialiased transition-colors duration-300 selection:bg-ink selection:text-paper dark:selection:bg-night-ink dark:selection:text-night">
+  <!-- Custom Liquid Ink Cursor -->
+  <svg class="ink-cursor" aria-hidden="true">
+    <defs>
+      <filter id="inkGoo" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur>
+        <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"></feColorMatrix>
+      </filter>
+    </defs>
+    <g filter="url(#inkGoo)" fill="#fff">
+      <circle r="9.00" cx="-100" cy="-100"></circle>
+      <circle r="7.95" cx="-100" cy="-100"></circle>
+      <circle r="6.90" cx="-100" cy="-100"></circle>
+      <circle r="5.85" cx="-100" cy="-100"></circle>
+      <circle r="4.80" cx="-100" cy="-100"></circle>
+      <circle r="3.75" cx="-100" cy="-100"></circle>
+      <circle r="2.70" cx="-100" cy="-100"></circle>
+    </g>
+  </svg>
+  <!-- Global Scroll-Parallax Editorial Ink Canvas -->
+  <canvas id="ink-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Pill Top Bar -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4 flex justify-center pointer-events-none">
+      <nav id="primary-nav" aria-label="Primary Navigation" class="relative pointer-events-auto inline-flex items-center gap-5 sm:gap-8 px-6 sm:px-8 py-3 rounded-full bg-paper/75 dark:bg-night/75 backdrop-blur-xl border border-ink-line dark:border-night-line shadow-[0_8px_32px_rgba(17,17,17,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-colors duration-300">
+        <span id="nav-liquid-dot" class="pointer-events-none absolute top-0 left-0 w-1.5 h-1.5 rounded-full bg-ink dark:bg-champagne opacity-0 transition-opacity duration-200" style="will-change: transform;" aria-hidden="true"></span>
+        <a href="#hero" data-nav-link="hero" class="nav-pill-link relative inline-flex flex-col items-center font-body text-xs sm:text-sm font-medium tracking-tight text-ink dark:text-night-ink transition-colors duration-200">
+          <span>Home</span>
+        </a>
+        <a href="#work" data-nav-link="work" class="nav-pill-link relative inline-flex flex-col items-center font-body text-xs sm:text-sm font-medium tracking-tight text-ink-muted hover:text-ink dark:text-night-muted dark:hover:text-night-ink transition-colors duration-200">
+          <span>Work</span>
+        </a>
+        <a href="#stack" data-nav-link="stack" class="nav-pill-link relative inline-flex flex-col items-center font-body text-xs sm:text-sm font-medium tracking-tight text-ink-muted hover:text-ink dark:text-night-muted dark:hover:text-night-ink transition-colors duration-200">
+          <span>Stack</span>
+        </a>
+
+        <span class="w-px h-4 bg-ink-line dark:bg-night-line" aria-hidden="true"></span>
+
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-ink-muted hover:text-ink dark:text-night-muted dark:hover:text-night-ink hover:bg-paper-alt/80 dark:hover:bg-night-alt/80 transition-colors">
+          <i id="theme-icon-dark" data-lucide="moon" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          <i id="theme-icon-light" data-lucide="sun" aria-hidden="true" class="w-3.5 h-3.5 hidden"></i>
+          <span id="theme-label" class="sr-only">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Interactive Ink Hero (Fixed Centered Display Type + Foreground Portrait) -->
+      <section id="hero" class="relative h-[100svh] hairline-b">
+        <div class="sticky top-0 h-[100svh] w-full flex flex-col justify-between overflow-hidden">
+          <!-- Subtle Architectural Circular Arcs (Reference Geometry) -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none select-none z-0" aria-hidden="true" preserveAspectRatio="none">
+            <circle cx="8%" cy="6%" r="28%" fill="none" stroke="currentColor" stroke-width="1" class="text-ink/15 dark:text-night-ink/15"></circle>
+            <circle cx="94%" cy="94%" r="26%" fill="none" stroke="currentColor" stroke-width="1" class="text-ink/15 dark:text-night-ink/15"></circle>
+          </svg>
+
+          <!-- Upper-Left Role Label -->
+          <div class="hero-reveal relative z-20 max-w-[1320px] w-full mx-auto px-6 md:px-14 pt-24 sm:pt-28 pointer-events-none" style="--d: 260ms;">
+            <p class="font-body text-sm sm:text-base md:text-[18px] font-medium leading-[1.35] tracking-[-0.01em] text-ink dark:text-night-ink">
+              Software Developer<br>
+              <span class="text-ink-body dark:text-night-body font-normal">Web, Mobile &amp; Local AI</span>
+            </p>
+          </div>
+
+          <!-- Massive Horizontal Split-Parallax Headline (Behind Portrait) -->
+          <div class="absolute inset-x-0 top-[54%] sm:top-[56%] -translate-y-1/2 z-10 w-full flex justify-center pointer-events-none select-none" aria-hidden="true">
+            <div id="hero-scroll-track" class="inline-flex items-center whitespace-nowrap">
+              <span id="hero-name-text" class="inline-flex items-baseline uppercase text-ink dark:text-night-ink" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(96px, 17.5vw, 250px); line-height: 0.85; letter-spacing: -0.01em;">
+                <span id="hero-name-left" class="inline-flex items-baseline will-change-transform"><span class="hero-av-char">A</span><span class="hero-name-rest">DVAIT&nbsp;</span></span><span id="hero-name-right" class="inline-flex items-baseline will-change-transform"><span class="hero-av-char">V</span><span class="hero-name-rest">ARMA</span></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Accessible H1 for Screen Readers -->
+          <h1 class="sr-only">Advait Varma — Software Developer</h1>
+
+          <!-- Centered Foreground Portrait Illustration (Overlaps Massive Text) -->
+          <div class="hero-reveal absolute inset-x-0 bottom-0 z-20 pointer-events-none select-none flex justify-center items-end" style="--d: 220ms;">
+            <img
+              id="hero-portrait"
+              src="assets/hero-portrait-illustration.png"
+              alt="Illustrated portrait of Advait Varma"
+              class="h-[65svh] sm:h-[74svh] md:h-[80svh] max-h-[820px] w-auto max-w-[92vw] object-contain object-bottom drop-shadow-[0_12px_28px_rgba(17,17,17,0.08)]"
+            >
+          </div>
+
+          <!-- Bottom-Right Scroll Down Cue -->
+          <div class="relative z-30 max-w-[1320px] w-full mx-auto px-6 md:px-14 pb-6 sm:pb-10 flex items-end justify-end shrink-0 pointer-events-none">
+            <a href="#statement" class="hero-reveal pointer-events-auto group inline-flex flex-col items-center gap-2 font-body text-xs sm:text-sm font-medium text-ink dark:text-night-ink hover:opacity-70 transition-opacity" style="--d: 360ms;">
+              <span>Scroll down</span>
+              <svg class="w-5 h-7 transition-transform duration-300 group-hover:translate-y-1" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="10" y1="2" x2="10" y2="24"></line>
+                <polyline points="4 18 10 25 16 18"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Editorial Statement (Sticky Scroll-Scrubbed Word Reveal) -->
+      <section id="statement" class="intro-section hairline-b" aria-label="Introduction">
+        <div class="intro-pin">
+          <div class="flex flex-col items-start sm:items-center gap-6">
+            <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted">00 / Ethos</span>
+            <p id="statement-text" class="intro-statement font-display text-statement text-ink dark:text-night-ink text-balance">
+              I engineer fast, zero-telemetry software and local AI pipelines—built from first principles to respect the user’s privacy and hardware.
+            </p>
+          </div>
+          <span class="intro-progress" id="introBar" aria-hidden="true" style="--p: 0.000;"><i></i></span>
+        </div>
+      </section>
+
+      <!-- 3. Selected Work (Manuscript Scroll — Horizontal Pinned Gallery) -->
+      <section id="work" class="relative hairline-b">
+        <!-- Intro Header -->
+        <div class="relative bg-paper dark:bg-night pt-20 md:pt-28 pb-12 md:pb-16 px-5 md:px-14 hairline-b">
+          <div class="max-w-[1320px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <span class="inline-block border border-ink/35 dark:border-night-ink/30 px-3 py-1 font-mono text-label-sm uppercase text-ink dark:text-night-ink mb-4">
+                01 / Selected Work
+              </span>
+              <h2 class="uppercase text-ink dark:text-night-ink tracking-[-0.01em] select-none" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(48px, 7.5vw, 108px); line-height: 0.9;">
+                SHIPPED SYSTEMS
+              </h2>
+            </div>
+            <div class="max-w-[380px] flex flex-col gap-2">
+              <p class="font-serif-editorial italic text-lg md:text-xl text-ink dark:text-champagne">
+                Scroll to unroll the manuscript.
+              </p>
+              <p class="font-body text-body-md text-ink-body dark:text-night-body">
+                Zero-cloud mobile apps, offline AI pipelines, and self-hosted edge engines — engineered from first principles.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Pinned Manuscript Container -->
+        <div id="manuscript-outer" class="manuscript-outer">
+          <div class="manuscript-pin">
+            <div id="manuscript-track" class="manuscript-track">
+
+              <!-- Panel 01: Nidhikosh -->
+              <div class="manuscript-panel bg-paper dark:bg-night text-ink dark:text-night-ink" data-inverted="false">
+                <span class="pointer-events-none select-none absolute right-6 md:right-14 top-16 md:top-12 font-display font-bold text-[120px] md:text-[240px] leading-none text-ink/[0.04] dark:text-night-ink/[0.04]" aria-hidden="true">01</span>
+
+                <div class="relative z-10 max-w-[1320px] mx-auto h-full px-5 md:px-14 pt-20 md:pt-24 pb-16 md:pb-20 flex flex-col justify-between gap-4">
+                  <!-- Top-Left Title -->
+                  <div class="md:w-[40%]">
+                    <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-champagne block mb-2">01 &middot; Android / Zero-Cloud</span>
+                    <h3 class="uppercase text-ink dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 56px); line-height: 0.94;">
+                      NIDHIKOSH<br>LOCAL VAULT
+                    </h3>
+                    <p class="font-serif-editorial italic text-base md:text-lg text-ink-muted dark:text-night-muted mt-1.5">
+                      Private wealth analytics that never leave the handset.
+                    </p>
+                  </div>
+
+                  <!-- Center Editorial Showcase Card -->
+                  <article
+                    data-cursor="Case study"
+                    data-tilt="-3"
+                    onclick="openProjectModal(&#39;nidhikosh&#39;)"
+                    class="manuscript-card group cursor-pointer mx-auto md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-[250px] h-[220px] sm:w-[300px] sm:h-[280px] md:w-[348px] md:h-[348px] bg-paper-alt dark:bg-night-alt border border-ink/20 dark:border-night-line p-5 md:p-6 flex flex-col justify-between shadow-[0_24px_60px_rgba(17,17,17,0.1)] dark:shadow-[0_28px_70px_rgba(0,0,0,0.55)] hover:border-ink/50 dark:hover:border-champagne/60"
+                  >
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-ink-muted dark:text-night-muted">
+                      <span>SYS // 01</span>
+                      <span class="text-ink dark:text-champagne">100% ON-DEVICE</span>
+                    </div>
+
+                    <div class="my-auto py-2 md:py-4">
+                      <svg viewBox="0 0 240 88" class="w-full h-14 md:h-20 text-ink dark:text-champagne" fill="none" aria-hidden="true">
+                        <line x1="0" y1="74" x2="240" y2="74" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 4"/>
+                        <line x1="0" y1="42" x2="240" y2="42" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+                        <path d="M 8 68 L 48 58 L 86 62 L 128 36 L 172 41 L 232 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="128" cy="36" r="3.5" fill="currentColor"/>
+                        <circle cx="232" cy="14" r="4" fill="currentColor"/>
+                      </svg>
+                      <div class="mt-2 md:mt-3 flex items-baseline justify-between border-t border-ink/15 dark:border-night-line pt-2.5 md:pt-3">
+                        <span class="font-mono text-[11px] uppercase text-ink-muted dark:text-night-muted">XIRR Engine</span>
+                        <span class="font-display text-base md:text-lg font-semibold text-ink dark:text-night-ink">0ms Cloud Latency</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-ink dark:text-champagne">
+                      <span>Kotlin &middot; Compose</span>
+                      <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Case study</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </div>
+                  </article>
+
+                  <!-- Bottom-Right Copy Block -->
+                  <div class="md:w-[34%] md:self-end flex flex-col gap-2.5">
+                    <h4 class="uppercase text-ink dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.05;">
+                      PORTFOLIO ANALYTICS WITHOUT TELEMETRY
+                    </h4>
+                    <p class="font-body text-sm md:text-body-md text-ink-body dark:text-night-body">
+                      Zero-cloud mutual fund portfolio app built with Kotlin &amp; Jetpack Compose. All NAV parsing, XIRR calculations, and analytics execute locally.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between gap-4 border-t border-ink/15 dark:border-night-line">
+                      <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted">Kotlin / Compose / SQLite</span>
+                      <button type="button" data-cursor="Case study" onclick="openProjectModal(&#39;nidhikosh&#39;)" class="inline-flex items-center gap-1 font-mono text-label-sm uppercase text-ink dark:text-champagne hover:opacity-75 transition-opacity">
+                        <span>Inspect</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 02: DocWise -->
+              <div class="manuscript-panel bg-paper-alt dark:bg-night-alt text-ink dark:text-night-ink" data-inverted="false">
+                <span class="pointer-events-none select-none absolute right-6 md:right-14 top-16 md:top-12 font-display font-bold text-[120px] md:text-[240px] leading-none text-ink/[0.04] dark:text-night-ink/[0.04]" aria-hidden="true">02</span>
+
+                <div class="relative z-10 max-w-[1320px] mx-auto h-full px-5 md:px-14 pt-20 md:pt-24 pb-16 md:pb-20 flex flex-col justify-between gap-4">
+                  <!-- Top-Left Title -->
+                  <div class="md:w-[40%]">
+                    <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-champagne block mb-2">02 &middot; AI Accessibility</span>
+                    <h3 class="uppercase text-ink dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 56px); line-height: 0.94;">
+                      DOCWISE<br>ACCESS ENGINE
+                    </h3>
+                    <p class="font-serif-editorial italic text-base md:text-lg text-ink-muted dark:text-night-muted mt-1.5">
+                      Turning dense, inaccessible PDFs into structured audio.
+                    </p>
+                  </div>
+
+                  <!-- Center Editorial Showcase Card -->
+                  <article
+                    data-cursor="Case study"
+                    data-tilt="3"
+                    onclick="openProjectModal(&#39;docwise&#39;)"
+                    class="manuscript-card group cursor-pointer mx-auto md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-[250px] h-[220px] sm:w-[300px] sm:h-[280px] md:w-[348px] md:h-[348px] bg-paper dark:bg-night border border-ink/20 dark:border-night-line p-5 md:p-6 flex flex-col justify-between shadow-[0_24px_60px_rgba(17,17,17,0.1)] dark:shadow-[0_28px_70px_rgba(0,0,0,0.55)] hover:border-ink/50 dark:hover:border-champagne/60"
+                  >
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-ink-muted dark:text-night-muted">
+                      <span>SYS // 02</span>
+                      <span class="text-ink dark:text-champagne">TOP 52 &middot; SRISHTI</span>
+                    </div>
+
+                    <div class="my-auto py-2 md:py-4 flex flex-col gap-3">
+                      <div class="flex items-center gap-2">
+                        <span class="w-9 h-11 md:w-10 md:h-12 border border-ink/30 dark:border-champagne/40 flex items-center justify-center font-mono text-[10px]">PDF</span>
+                        <span class="flex-1 h-px bg-ink/25 dark:bg-champagne/35"></span>
+                        <span class="px-2 py-1 border border-ink/30 dark:border-champagne/40 font-mono text-[10px] uppercase">OCR + WCAG</span>
+                        <span class="flex-1 h-px bg-ink/25 dark:bg-champagne/35"></span>
+                        <span class="w-9 h-11 md:w-10 md:h-12 bg-ink text-paper dark:bg-champagne dark:text-night flex items-center justify-center font-mono text-[10px]">WAV</span>
+                      </div>
+                      <div class="mt-1 md:mt-2 flex items-baseline justify-between border-t border-ink/15 dark:border-night-line pt-2.5 md:pt-3">
+                        <span class="font-mono text-[11px] uppercase text-ink-muted dark:text-night-muted">Pipeline</span>
+                        <span class="font-display text-base md:text-lg font-semibold text-ink dark:text-night-ink">Layout &rarr; Screen Reader</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-ink dark:text-champagne">
+                      <span>Python &middot; FastAPI</span>
+                      <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Case study</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </div>
+                  </article>
+
+                  <!-- Bottom-Right Copy Block -->
+                  <div class="md:w-[34%] md:self-end flex flex-col gap-2.5">
+                    <h4 class="uppercase text-ink dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.05;">
+                      STRUCTURED READING FOR EVERY DOCUMENT
+                    </h4>
+                    <p class="font-body text-sm md:text-body-md text-ink-body dark:text-night-body">
+                      AI document accessibility platform converting dense PDFs into clean, screen-reader-ready formats and synthesized audio briefings.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between gap-4 border-t border-ink/15 dark:border-night-line">
+                      <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted">Python / FastAPI / OCR</span>
+                      <button type="button" data-cursor="Case study" onclick="openProjectModal(&#39;docwise&#39;)" class="inline-flex items-center gap-1 font-mono text-label-sm uppercase text-ink dark:text-champagne hover:opacity-75 transition-opacity">
+                        <span>Inspect</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 03: NebulaDL (High-Contrast Inverted Ink Band) -->
+              <div class="manuscript-panel bg-ink text-paper dark:bg-[#141418] dark:text-night-ink" data-inverted="true">
+                <span class="pointer-events-none select-none absolute right-6 md:right-14 top-16 md:top-12 font-display font-bold text-[120px] md:text-[240px] leading-none text-paper/[0.05] dark:text-night-ink/[0.04]" aria-hidden="true">03</span>
+
+                <div class="relative z-10 max-w-[1320px] mx-auto h-full px-5 md:px-14 pt-20 md:pt-24 pb-16 md:pb-20 flex flex-col justify-between gap-4">
+                  <!-- Top-Left Title -->
+                  <div class="md:w-[40%]">
+                    <span class="font-mono text-label-sm uppercase text-champagne block mb-2">03 &middot; Self-Hosted Edge</span>
+                    <h3 class="uppercase text-paper dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 56px); line-height: 0.94;">
+                      NEBULADL<br>EDGE ENGINE
+                    </h3>
+                    <p class="font-serif-editorial italic text-base md:text-lg text-night-muted mt-1.5">
+                      Real-time media orchestration on ARM64 bare metal.
+                    </p>
+                  </div>
+
+                  <!-- Center Editorial Showcase Card -->
+                  <article
+                    data-cursor="Case study"
+                    data-tilt="-3"
+                    onclick="openProjectModal(&#39;nebuladl&#39;)"
+                    class="manuscript-card group cursor-pointer mx-auto md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-[250px] h-[220px] sm:w-[300px] sm:h-[280px] md:w-[348px] md:h-[348px] bg-night-alt border border-champagne/30 p-5 md:p-6 flex flex-col justify-between shadow-[0_28px_70px_rgba(0,0,0,0.55)] hover:border-champagne/75"
+                  >
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-night-muted">
+                      <span>SYS // 03</span>
+                      <span class="text-champagne">ARM64 &middot; DOCKER</span>
+                    </div>
+
+                    <div class="my-auto py-2 md:py-4">
+                      <div class="grid grid-cols-3 gap-2 font-mono text-[10px] text-center">
+                        <div class="border border-night-line py-2 md:py-2.5 px-1 text-night-body">WS STREAM</div>
+                        <div class="border border-champagne/60 py-2 md:py-2.5 px-1 text-champagne">FASTAPI</div>
+                        <div class="border border-night-line py-2 md:py-2.5 px-1 text-night-body">PI NODE</div>
+                      </div>
+                      <div class="mt-3 md:mt-4 flex items-baseline justify-between border-t border-night-line pt-2.5 md:pt-3">
+                        <span class="font-mono text-[11px] uppercase text-night-muted">Footprint</span>
+                        <span class="font-display text-base md:text-lg font-semibold text-paper">Low-Overhead Edge</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-champagne">
+                      <span>WebSockets &middot; Docker</span>
+                      <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Case study</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </div>
+                  </article>
+
+                  <!-- Bottom-Right Copy Block -->
+                  <div class="md:w-[34%] md:self-end flex flex-col gap-2.5">
+                    <h4 class="uppercase text-paper dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.05;">
+                      BUILT FOR RASPBERRY PI &amp; HOME LABS
+                    </h4>
+                    <p class="font-body text-sm md:text-body-md text-night-body">
+                      Dockerized FastAPI &amp; WebSockets media engine engineered for low-overhead edge hardware with real-time progress streaming.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between gap-4 border-t border-night-line">
+                      <span class="font-mono text-label-sm uppercase text-night-muted">FastAPI / WebSockets / Docker</span>
+                      <button type="button" data-cursor="Case study" onclick="openProjectModal(&#39;nebuladl&#39;)" class="inline-flex items-center gap-1 font-mono text-label-sm uppercase text-champagne hover:opacity-75 transition-opacity">
+                        <span>Inspect</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 04: Earth Information Jukebox -->
+              <div class="manuscript-panel bg-paper dark:bg-night text-ink dark:text-night-ink" data-inverted="false">
+                <span class="pointer-events-none select-none absolute right-6 md:right-14 top-16 md:top-12 font-display font-bold text-[120px] md:text-[240px] leading-none text-ink/[0.04] dark:text-night-ink/[0.04]" aria-hidden="true">04</span>
+
+                <div class="relative z-10 max-w-[1320px] mx-auto h-full px-5 md:px-14 pt-20 md:pt-24 pb-16 md:pb-20 flex flex-col justify-between gap-4">
+                  <!-- Top-Left Title -->
+                  <div class="md:w-[40%]">
+                    <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-champagne block mb-2">04 &middot; Local SLM Audio</span>
+                    <h3 class="uppercase text-ink dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 56px); line-height: 0.94;">
+                      EARTH<br>JUKEBOX
+                    </h3>
+                    <p class="font-serif-editorial italic text-base md:text-lg text-ink-muted dark:text-night-muted mt-1.5">
+                      Offline planetary telemetry narrated by an on-device SLM.
+                    </p>
+                  </div>
+
+                  <!-- Center Editorial Showcase Card -->
+                  <article
+                    data-cursor="Case study"
+                    data-tilt="3"
+                    onclick="openProjectModal(&#39;jukebox&#39;)"
+                    class="manuscript-card group cursor-pointer mx-auto md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-[250px] h-[220px] sm:w-[300px] sm:h-[280px] md:w-[348px] md:h-[348px] bg-paper-alt dark:bg-night-alt border border-ink/20 dark:border-night-line p-5 md:p-6 flex flex-col justify-between shadow-[0_24px_60px_rgba(17,17,17,0.1)] dark:shadow-[0_28px_70px_rgba(0,0,0,0.55)] hover:border-ink/50 dark:hover:border-champagne/60"
+                  >
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-ink-muted dark:text-night-muted">
+                      <span>SYS // 04</span>
+                      <span class="text-ink dark:text-champagne">NASA SPACE APPS</span>
+                    </div>
+
+                    <div class="my-auto py-2 md:py-4">
+                      <div class="flex items-end justify-between gap-1.5 h-12 md:h-16 px-2 text-ink dark:text-champagne" aria-hidden="true">
+                        <span class="w-2 bg-current opacity-35 h-5"></span>
+                        <span class="w-2 bg-current opacity-55 h-9"></span>
+                        <span class="w-2 bg-current opacity-85 h-12 md:h-14"></span>
+                        <span class="w-2 bg-current h-12 md:h-16"></span>
+                        <span class="w-2 bg-current opacity-70 h-10 md:h-11"></span>
+                        <span class="w-2 bg-current opacity-45 h-7"></span>
+                        <span class="w-2 bg-current opacity-90 h-11 md:h-13"></span>
+                        <span class="w-2 bg-current opacity-60 h-8"></span>
+                        <span class="w-2 bg-current opacity-40 h-5"></span>
+                      </div>
+                      <div class="mt-3 md:mt-4 flex items-baseline justify-between border-t border-ink/15 dark:border-night-line pt-2.5 md:pt-3">
+                        <span class="font-mono text-[11px] uppercase text-ink-muted dark:text-night-muted">Model</span>
+                        <span class="font-display text-base md:text-lg font-semibold text-ink dark:text-night-ink">Qwen 3B &middot; Offline</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase text-ink dark:text-champagne">
+                      <span>Ollama &middot; Python</span>
+                      <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Case study</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </div>
+                  </article>
+
+                  <!-- Bottom-Right Copy Block -->
+                  <div class="md:w-[34%] md:self-end flex flex-col gap-2.5">
+                    <h4 class="uppercase text-ink dark:text-night-ink tracking-[-0.01em]" style="font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.05;">
+                      TELEMETRY SYNTHESIZED INTO BRIEFINGS
+                    </h4>
+                    <p class="font-body text-sm md:text-body-md text-ink-body dark:text-night-body">
+                      NASA Space Apps project powered by an on-device Qwen 3B Small Language Model via Ollama, turning Earth observation telemetry into audio.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between gap-4 border-t border-ink/15 dark:border-night-line">
+                      <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted">Ollama / Qwen 3B / Python</span>
+                      <button type="button" data-cursor="Case study" onclick="openProjectModal(&#39;jukebox&#39;)" class="inline-flex items-center gap-1 font-mono text-label-sm uppercase text-ink dark:text-champagne hover:opacity-75 transition-opacity">
+                        <span>Inspect</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Pinned Bottom Progress Chrome -->
+            <div id="manuscript-chrome" class="manuscript-chrome pointer-events-none absolute inset-x-0 bottom-4 md:bottom-6 z-30 px-5 md:px-14">
+              <div class="max-w-[1320px] mx-auto flex items-center gap-4 md:gap-6">
+                <div class="pointer-events-auto flex items-center gap-2 font-mono text-[11px] uppercase">
+                  <button type="button" data-panel="0" class="manuscript-step px-1.5 py-0.5 opacity-100 font-semibold transition-opacity">01</button>
+                  <button type="button" data-panel="1" class="manuscript-step px-1.5 py-0.5 opacity-40 hover:opacity-80 transition-opacity">02</button>
+                  <button type="button" data-panel="2" class="manuscript-step px-1.5 py-0.5 opacity-40 hover:opacity-80 transition-opacity">03</button>
+                  <button type="button" data-panel="3" class="manuscript-step px-1.5 py-0.5 opacity-40 hover:opacity-80 transition-opacity">04</button>
+                </div>
+
+                <div class="manuscript-progress-track">
+                  <div id="manuscript-progress-fill" class="manuscript-progress-fill"></div>
+                </div>
+
+                <span id="manuscript-counter" class="font-mono text-[11px] uppercase tabular-nums shrink-0">
+                  01 / 04
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Tech Stack (Architectural Index Matrix) -->
+      <section id="stack" class="max-w-[1320px] mx-auto px-5 md:px-14 py-20 md:py-28 hairline-b">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 hairline-b">
+          <div>
+            <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted block mb-2">02 / Stack</span>
+            <h2 class="font-display text-statement text-ink dark:text-night-ink">Core Toolchain</h2>
+          </div>
+          <span id="stack-readout" class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted transition-opacity duration-200 md:text-right">Production &amp; Edge Systems</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pt-12">
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-champagne pb-4 hairline-b">01 / Languages &amp; UI</span>
+            <ul class="group/list flex flex-col">
+              <li tabindex="0" data-tool="Python" data-detail="FastAPI services, OCR &amp; local SLM pipelines — DocWise, NebulaDL, Earth Jukebox" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Python</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Backend / AI</span>
+              </li>
+              <li tabindex="0" data-tool="Kotlin" data-detail="Zero-cloud Android architecture &amp; on-device XIRR engine — Nidhikosh" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Kotlin</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Android</span>
+              </li>
+              <li tabindex="0" data-tool="Jetpack Compose" data-detail="Declarative native Android UI with offline-first state — Nidhikosh" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Jetpack Compose</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Mobile UI</span>
+              </li>
+              <li tabindex="0" data-tool="JavaScript" data-detail="Interactive web interfaces, WebSocket clients &amp; canvas systems" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>JavaScript</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Web</span>
+              </li>
+              <li tabindex="0" data-tool="HTML / CSS" data-detail="Editorial typography, SVG scroll-threads &amp; zero-bloat layouts" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>HTML / CSS</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Interfaces</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-champagne pb-4 hairline-b">02 / Systems &amp; Edge</span>
+            <ul class="group/list flex flex-col">
+              <li tabindex="0" data-tool="Docker" data-detail="Single-command ARM64 containers for edge nodes — NebulaDL" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Docker</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Containers</span>
+              </li>
+              <li tabindex="0" data-tool="Linux" data-detail="Self-hosted Raspberry Pi &amp; bare-metal edge orchestration" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Linux</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Edge / Host</span>
+              </li>
+              <li tabindex="0" data-tool="FastAPI" data-detail="Async REST &amp; WebSocket streaming backends — DocWise, NebulaDL" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>FastAPI</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Services / WS</span>
+              </li>
+              <li tabindex="0" data-tool="SQL / SQLite" data-detail="Zero-cloud local persistence &amp; encrypted portfolio ledgers — Nidhikosh" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>SQL / SQLite</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Local Data</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-champagne pb-4 hairline-b">03 / AI &amp; Cloud</span>
+            <ul class="group/list flex flex-col">
+              <li tabindex="0" data-tool="Ollama" data-detail="100% offline local SLM runtime &amp; inference — Earth Jukebox" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Ollama</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Local Inference</span>
+              </li>
+              <li tabindex="0" data-tool="Qwen 3B" data-detail="On-device telemetry synthesis into audio briefings — Earth Jukebox" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Qwen 3B</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">On-Device SLM</span>
+              </li>
+              <li tabindex="0" data-tool="Cloudflare" data-detail="Edge routing, DNS &amp; zero-trust tunneling for self-hosted nodes" class="stack-item cursor-pointer py-3.5 hairline-b flex items-center justify-between font-body text-body-md text-ink dark:text-night-ink transition-all duration-200 group-hover/list:opacity-45 hover:!opacity-100 hover:pl-2 hover:border-ink dark:hover:border-champagne">
+                <span class="flex items-center gap-2.5"><span class="stack-dot w-1.5 h-1.5 rounded-full bg-ink/20 dark:bg-night-ink/20 transition-colors duration-200"></span>Cloudflare</span>
+                <span class="font-mono text-label-sm text-ink-muted dark:text-night-muted">Edge Network</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monumental Editorial Footer -->
+      <footer class="w-full pt-8 md:pt-10 overflow-hidden">
+        <div class="max-w-[1320px] mx-auto px-5 md:px-14">
+          <!-- Social & Contact Icon Links -->
+          <div class="flex justify-center items-center gap-3.5">
+            <a href="mailto:hello@advaitvarma.dev" aria-label="Email" title="Email" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink-line dark:border-night-line text-ink-body dark:text-night-body hover:text-ink dark:hover:text-night-ink hover:border-ink dark:hover:border-champagne transition-colors">
+              <i data-lucide="mail" aria-hidden="true" class="w-4 h-4"></i>
+            </a>
+            <a href="https://linkedin.com/in/advaitvarmar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink-line dark:border-night-line text-ink-body dark:text-night-body hover:text-ink dark:hover:text-night-ink hover:border-ink dark:hover:border-champagne transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect width="4" height="12" x="2" y="9"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            <a href="https://github.com/advaitvarma" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink-line dark:border-night-line text-ink-body dark:text-night-body hover:text-ink dark:hover:text-night-ink hover:border-ink dark:hover:border-champagne transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Centered Credit Row -->
+          <div class="mt-10 md:mt-12 mb-2 md:mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-body text-ink-muted dark:text-night-muted">
+            <span>Designed and built by Advait Varma R</span>
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded border border-ink-line dark:border-night-line text-[10px]" aria-hidden="true">
+              <i data-lucide="terminal" class="w-2.5 h-2.5"></i>
+            </span>
+            <a href="#top" class="hover:text-ink dark:hover:text-night-ink transition-colors focus:outline-none">Back to top</a>
+          </div>
+        </div>
+
+        <!-- Full-Bleed Cropped Lowercase Wordmark -->
+        <div class="footer-end-wrap" aria-hidden="true">
+          <div class="footer-end-wordmark">advait</div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" onclick="if (event.target === this) closeProjectModal()" class="hidden fixed inset-0 z-50 bg-ink/45 dark:bg-night/75 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-2xl bg-paper dark:bg-night border border-ink-line dark:border-night-line p-7 md:p-10 flex flex-col gap-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-5 hairline-b">
+        <div>
+          <span id="modal-category" class="font-mono text-label-sm uppercase text-ink-muted dark:text-champagne block mb-1.5">CATEGORY</span>
+          <h3 id="modal-title" class="font-display text-statement text-ink dark:text-night-ink">Project</h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" aria-label="Close" class="w-10 h-10 border border-ink-line dark:border-night-line flex items-center justify-center hover:bg-ink hover:text-paper dark:hover:bg-night-ink dark:hover:text-night transition-colors shrink-0">
+          <i data-lucide="x" aria-hidden="true" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="modal-description" class="font-body text-lead text-ink-body dark:text-night-body"></p>
+      <div class="flex flex-col gap-3 pt-4 hairline-t">
+        <span class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted">Key Architecture &amp; Outcomes</span>
+        <div id="modal-highlights" class="flex flex-col gap-2"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-5 hairline-t">
+        <div id="modal-stack" class="font-mono text-label-sm uppercase text-ink-muted dark:text-night-muted"></div>
+        <button type="button" onclick="closeProjectModal()" class="font-mono text-label-sm uppercase pb-1 border-b border-ink-line dark:border-night-line hover:border-ink dark:hover:border-champagne text-ink dark:text-night-ink transition-colors">
+          Close [ESC]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (window.lucide) lucide.createIcons();
+      initInkCanvas();
+      initParallax();
+      initManuscriptScroll();
+      initStackInteractive();
+      initHeroIntro();
+      initStatementReveal();
+      initNavSpy();
+      initCustomCursor();
+    });
+
+    function initStackInteractive() {
+      const items = Array.from(document.querySelectorAll('.stack-item'));
+      const readout = document.getElementById('stack-readout');
+      if (!items.length || !readout) return;
+
+      const defaultText = 'Production & Edge Systems';
+      let pinnedItem = null;
+
+      const setReadout = (item) => {
+        if (!item) {
+          readout.textContent = defaultText;
+          readout.classList.remove('text-ink', 'dark:text-champagne');
+          readout.classList.add('text-ink-muted', 'dark:text-night-muted');
+          return;
+        }
+        readout.textContent = `${item.dataset.tool} — ${item.dataset.detail}`;
+        readout.classList.remove('text-ink-muted', 'dark:text-night-muted');
+        readout.classList.add('text-ink', 'dark:text-champagne');
+      };
+
+      items.forEach((item) => {
+        item.addEventListener('mouseenter', () => setReadout(item));
+        item.addEventListener('focus', () => setReadout(item));
+        item.addEventListener('mouseleave', () => setReadout(pinnedItem));
+        item.addEventListener('blur', () => setReadout(pinnedItem));
+        const togglePin = () => {
+          if (pinnedItem === item) {
+            item.classList.remove('is-active');
+            pinnedItem = null;
+          } else {
+            if (pinnedItem) pinnedItem.classList.remove('is-active');
+            item.classList.add('is-active');
+            pinnedItem = item;
+          }
+          setReadout(pinnedItem || item);
+        };
+        item.addEventListener('click', togglePin);
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            togglePin();
+          }
+        });
+      });
+    }
+
+    async function initHeroIntro() {
+      const root = document.documentElement;
+      if (!root.classList.contains('intro-active')) return;
+
+      const nameEl = document.getElementById('hero-name-text');
+      const leftEl = document.getElementById('hero-name-left');
+      const rightEl = document.getElementById('hero-name-right');
+      const restEls = nameEl ? Array.from(nameEl.querySelectorAll('.hero-name-rest')) : [];
+      const avChars = nameEl ? Array.from(nameEl.querySelectorAll('.hero-av-char')) : [];
+      const portrait = document.getElementById('hero-portrait');
+
+      if (!nameEl) {
+        root.classList.remove('intro-active');
+        return;
+      }
+
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+      const portraitReady = portrait
+        ? (portrait.complete
+            ? (portrait.decode ? portrait.decode().catch(() => {}) : Promise.resolve())
+            : new Promise((resolve) => {
+                portrait.addEventListener('load', resolve, { once: true });
+                portrait.addEventListener('error', resolve, { once: true });
+              }))
+        : Promise.resolve();
+
+      // Wait briefly for display font so AV & full-name measurements are accurate
+      await Promise.race([fontsReady, wait(500)]);
+      window.dispatchEvent(new Event('resize'));
+
+      // Measure resting bounds without altering layout so unfold runs 100% on GPU compositor
+      nameEl.style.transition = 'none';
+      nameEl.style.transform = 'none';
+      if (leftEl) {
+        leftEl.style.transition = 'none';
+        leftEl.style.transform = 'none';
+      }
+      if (rightEl) {
+        rightEl.style.transition = 'none';
+        rightEl.style.transform = 'none';
+      }
+      void nameEl.offsetWidth;
+
+      const restRect = nameEl.getBoundingClientRect();
+      const aRect = avChars[0] ? avChars[0].getBoundingClientRect() : restRect;
+      const vRect = avChars[1] ? avChars[1].getBoundingClientRect() : restRect;
+      const avWidth = aRect.width + vRect.width;
+      const fullCenterX = restRect.left + restRect.width / 2;
+      const leftDx = (fullCenterX - avWidth / 2) - aRect.left;
+      const rightDx = (fullCenterX - avWidth / 2 + aRect.width) - vRect.left;
+
+      // Hide DVAIT and ARMA via GPU clip-path + opacity (zero layout reflow) and bring A & V together
+      restEls.forEach((el) => {
+        el.style.transition = 'none';
+        el.style.clipPath = 'inset(0 100% 0 0)';
+        el.style.opacity = '0';
+      });
+      if (leftEl) leftEl.style.transform = `translate3d(${leftDx.toFixed(2)}px, 0px, 0px)`;
+      if (rightEl) rightEl.style.transform = `translate3d(${rightDx.toFixed(2)}px, 0px, 0px)`;
+
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = window.innerHeight;
+      const avScale = Math.min(0.82, (vw * 0.55) / Math.max(avWidth, 1));
+      const avDy = (vh / 2) - (restRect.top + restRect.height / 2);
+
+      // Weight A -> V progress split by each letter's rendered width for a uniform sweep
+      const aWidth = aRect.width || 1;
+      const vWidth = vRect.width || 1;
+      const split = aWidth / Math.max(aWidth + vWidth, 1);
+
+      let currentProgress = 0;
+      const setAvProgress = (p) => {
+        currentProgress = Math.min(1, Math.max(0, p));
+        if (avChars.length < 2) return;
+        const pA = Math.min(1, Math.max(0, currentProgress / split));
+        const pV = Math.min(1, Math.max(0, (currentProgress - split) / Math.max(1 - split, 0.001)));
+        avChars[0].style.setProperty('--av-p', `${(pA * 100).toFixed(2)}%`);
+        avChars[1].style.setProperty('--av-p', `${(pV * 100).toFixed(2)}%`);
+      };
+
+      const animateAvProgress = (target, duration, easeFn = (t) => t) => {
+        const start = currentProgress;
+        const startTime = performance.now();
+        return new Promise((resolve) => {
+          const step = (now) => {
+            const t = Math.min(1, (now - startTime) / Math.max(duration, 1));
+            const eased = easeFn(t);
+            setAvProgress(start + (target - start) * eased);
+            if (t < 1) {
+              requestAnimationFrame(step);
+            } else {
+              resolve();
+            }
+          };
+          requestAnimationFrame(step);
+        });
+      };
+
+      // Step 1: Show centered "AV" during loading and fill it left-to-right like a progress bar
+      root.classList.add('intro-loading');
+      setAvProgress(0);
+      nameEl.style.transform = `translate3d(0px, ${avDy.toFixed(2)}px, 0) scale(${avScale.toFixed(4)})`;
+      void nameEl.offsetWidth;
+
+      nameEl.style.transition = 'opacity 0.4s ease';
+      nameEl.classList.add('intro-ready');
+
+      // Wait for assets & minimum editorial intro beat while filling A and V at a steady uniform pace
+      await Promise.all([animateAvProgress(0.72, 900, (t) => t), Promise.race([portraitReady, wait(1300)])]);
+
+      await animateAvProgress(1, 500, (t) => 1 - Math.pow(1 - t, 1.5));
+      await wait(120);
+
+      // Switch AV back to solid text while stationary so no repaint occurs mid-glide
+      root.classList.remove('intro-loading');
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+
+      // Step 2: Unified GPU-composited glide from AV -> ADVAIT VARMA
+      const unfoldEase = 'cubic-bezier(0.22, 1, 0.36, 1)';
+      const unfoldDur = '1.0s';
+      if (leftEl) {
+        leftEl.style.transition = `transform ${unfoldDur} ${unfoldEase}`;
+        leftEl.style.transform = 'translate3d(0px, 0px, 0px)';
+      }
+      if (rightEl) {
+        rightEl.style.transition = `transform ${unfoldDur} ${unfoldEase}`;
+        rightEl.style.transform = 'translate3d(0px, 0px, 0px)';
+      }
+      restEls.forEach((el) => {
+        el.style.transition = `clip-path ${unfoldDur} ${unfoldEase}, opacity 0.5s ${unfoldEase}`;
+        el.style.clipPath = 'inset(0 0% 0 0)';
+        el.style.opacity = '1';
+      });
+
+      nameEl.style.transition = `transform ${unfoldDur} ${unfoldEase}, opacity 0.45s ease`;
+      nameEl.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
+
+      // Reveal foreground portrait & UI gently as the name settles into place
+      await wait(480);
+      root.classList.remove('intro-active');
+
+      const cleanup = () => {
+        nameEl.style.transition = '';
+        nameEl.style.transform = '';
+        nameEl.style.willChange = 'auto';
+        if (leftEl) {
+          leftEl.style.transition = '';
+          leftEl.style.transform = '';
+        }
+        if (rightEl) {
+          rightEl.style.transition = '';
+          rightEl.style.transform = '';
+        }
+        avChars.forEach((el) => el.style.removeProperty('--av-p'));
+        restEls.forEach((el) => {
+          el.style.transition = '';
+          el.style.clipPath = '';
+          el.style.opacity = '';
+          el.style.willChange = 'auto';
+        });
+      };
+
+      nameEl.addEventListener('transitionend', (e) => {
+        if (e.target === nameEl && e.propertyName === 'transform') cleanup();
+      }, { once: true });
+      setTimeout(cleanup, 1500);
+    }
+
+    function initStatementReveal() {
+      const section = document.getElementById('statement');
+      const el = document.getElementById('statement-text');
+      const bar = document.getElementById('introBar');
+      if (!section || !el || !bar) return;
+
+      const raw = (el.textContent || '').trim().replace(/\s+/g, ' ');
+      const words = raw.split(' ').filter(Boolean);
+      if (!words.length) return;
+
+      el.textContent = '';
+      const spans = words.map((word, idx) => {
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = word;
+        el.appendChild(span);
+        if (idx < words.length - 1) el.appendChild(document.createTextNode(' '));
+        return span;
+      });
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        bar.style.setProperty('--p', '1.000');
+        spans.forEach((s) => { s.style.opacity = '1'; });
+        return;
+      }
+
+      let rafPending = false;
+      function update() {
+        rafPending = false;
+        const rect = section.getBoundingClientRect();
+        const travel = section.offsetHeight - window.innerHeight;
+        const p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1;
+
+        bar.style.setProperty('--p', p.toFixed(3));
+
+        const reveal = Math.min(1, p / 0.70);
+        const count = spans.length;
+        for (let i = 0; i < count; i++) {
+          const wp = Math.min(1, Math.max(0, reveal * count - i));
+          spans[i].style.opacity = (0.14 + 0.86 * wp).toFixed(3);
+        }
+      }
+
+      function onScroll() {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      update();
+    }
+
+    function initCustomCursor() {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      const root = document.documentElement;
+      const svg = document.querySelector('.ink-cursor');
+      if (!svg) return;
+      const circles = Array.from(svg.querySelectorAll('circle'));
+      if (!circles.length) return;
+
+      root.classList.add('ink-cur');
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const headEase = reducedMotion ? 1 : 0.38;
+      const trailEase = reducedMotion ? 0.9 : 0.28;
+      const radiusEase = reducedMotion ? 0.5 : 0.15;
+
+      const restRadii = [9.0, 7.95, 6.9, 5.85, 4.8, 3.75, 2.7];
+      const hoverRadii = [27.0, 3.98, 3.45, 2.93, 2.4, 1.88, 1.35];
+
+      const pts = circles.map((_, i) => ({ x: -100, y: -100, r: restRadii[i] }));
+
+      let cx = -100, cy = -100;
+      let visible = false;
+      let isHover = false;
+      let isText = false;
+      let isDown = false;
+      let rafId = null;
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      function updateTargetState(target) {
+        if (!target || !(target instanceof Element)) {
+          isHover = false;
+          isText = false;
+        } else if (target.closest('input, textarea, [contenteditable="true"]')) {
+          isText = true;
+          isHover = false;
+        } else {
+          isText = false;
+          isHover = Boolean(target.closest('a, button, label, [role="button"], summary, [data-cursor], .work-row'));
+        }
+        svg.classList.toggle('on', visible && !isText);
+        if (visible) startLoop();
+      }
+
+      function tick() {
+        let settled = true;
+        const scale = isDown ? 0.85 : 1;
+        const targetRadii = isHover ? hoverRadii : restRadii;
+
+        for (let i = 0; i < circles.length; i++) {
+          const tx = i === 0 ? cx : pts[i - 1].x;
+          const ty = i === 0 ? cy : pts[i - 1].y;
+          const ease = i === 0 ? headEase : trailEase;
+
+          pts[i].x += (tx - pts[i].x) * ease;
+          pts[i].y += (ty - pts[i].y) * ease;
+
+          const tr = targetRadii[i] * scale;
+          pts[i].r += (tr - pts[i].r) * radiusEase;
+
+          // Keep consecutive nodes close enough for #inkGoo to fuse smoothly on fast drags
+          if (i > 0) {
+            const dx = pts[i].x - pts[i - 1].x;
+            const dy = pts[i].y - pts[i - 1].y;
+            const dist = Math.hypot(dx, dy);
+            const maxGap = Math.max(3.5, (pts[i - 1].r + pts[i].r) * 0.62);
+            if (dist > maxGap) {
+              const ratio = maxGap / dist;
+              pts[i].x = pts[i - 1].x + dx * ratio;
+              pts[i].y = pts[i - 1].y + dy * ratio;
+            }
+          }
+
+          if (
+            Math.abs(tx - pts[i].x) > 0.05 ||
+            Math.abs(ty - pts[i].y) > 0.05 ||
+            Math.abs(tr - pts[i].r) > 0.02
+          ) {
+            settled = false;
+          }
+
+          circles[i].setAttribute('cx', pts[i].x.toFixed(2));
+          circles[i].setAttribute('cy', pts[i].y.toFixed(2));
+          circles[i].setAttribute('r', Math.max(0.5, pts[i].r).toFixed(2));
+        }
+
+        if (visible && !settled) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        cx = e.clientX;
+        cy = e.clientY;
+        if (!visible) {
+          for (let i = 0; i < pts.length; i++) {
+            pts[i].x = cx;
+            pts[i].y = cy;
+          }
+          visible = true;
+          svg.classList.toggle('on', !isText);
+        }
+        startLoop();
+      }, { passive: true });
+
+      document.addEventListener('pointerover', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        updateTargetState(e.target);
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        isDown = true;
+        if (visible) startLoop();
+      }, { passive: true });
+
+      window.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        isDown = false;
+        setTimeout(() => {
+          updateTargetState(document.elementFromPoint(cx, cy));
+        }, 30);
+        if (visible) startLoop();
+      }, { passive: true });
+
+      root.addEventListener('mouseleave', () => {
+        visible = false;
+        isHover = false;
+        isText = false;
+        isDown = false;
+        svg.classList.remove('on');
+      });
+    }
+
+    function initNavSpy() {
+      const links = Array.from(document.querySelectorAll('.nav-pill-link'));
+      const dot = document.getElementById('nav-liquid-dot');
+      if (!links.length) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let activeId = links[0].dataset.navLink;
+      let currentX = 0;
+      let targetX = 0;
+      let dotY = 0;
+      let vx = 0;
+      let rafId = null;
+      let lastTime = 0;
+      let initialized = false;
+
+      function getTargetCoords(link) {
+        const dotWidth = dot ? (dot.offsetWidth || 6) : 6;
+        return {
+          x: link.offsetLeft + link.offsetWidth / 2 - dotWidth / 2,
+          y: link.offsetTop + link.offsetHeight + 2
+        };
+      }
+
+      function renderDot(x, y, velocityX) {
+        if (!dot) return;
+        const speed = Math.abs(velocityX);
+        const stretch = reducedMotion ? 0 : Math.min(speed * 0.0024, 1.45);
+        const scaleX = 1 + stretch;
+        const scaleY = 1 / Math.sqrt(scaleX);
+        dot.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scaleX(${scaleX.toFixed(3)}) scaleY(${scaleY.toFixed(3)})`;
+      }
+
+      function step(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05) || 0.016;
+        lastTime = now;
+
+        const stiffness = 210;
+        const damping = 22;
+        const force = (targetX - currentX) * stiffness;
+        const accel = force - vx * damping;
+
+        vx += accel * dt;
+        currentX += vx * dt;
+
+        if (Math.abs(targetX - currentX) < 0.08 && Math.abs(vx) < 0.5) {
+          currentX = targetX;
+          vx = 0;
+          renderDot(currentX, dotY, 0);
+          rafId = null;
+          return;
+        }
+
+        renderDot(currentX, dotY, vx);
+        rafId = requestAnimationFrame(step);
+      }
+
+      function setActive(id, immediate = false) {
+        activeId = id;
+        let activeLink = null;
+
+        links.forEach((link) => {
+          const isActive = link.dataset.navLink === id;
+          if (isActive) activeLink = link;
+          link.classList.toggle('text-ink', isActive);
+          link.classList.toggle('dark:text-night-ink', isActive);
+          link.classList.toggle('text-ink-muted', !isActive);
+          link.classList.toggle('dark:text-night-muted', !isActive);
+        });
+
+        if (!dot || !activeLink) return;
+
+        const coords = getTargetCoords(activeLink);
+        targetX = coords.x;
+        dotY = coords.y;
+
+        if (!initialized || immediate || reducedMotion) {
+          initialized = true;
+          currentX = targetX;
+          vx = 0;
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          renderDot(currentX, dotY, 0);
+          dot.classList.remove('opacity-0');
+          dot.classList.add('opacity-100');
+          return;
+        }
+
+        if (rafId === null) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(step);
+        }
+      }
+
+      setActive(activeId, true);
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          setActive(activeId, rafId === null);
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        setActive(activeId, rafId === null);
+      }, { passive: true });
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => setActive(link.dataset.navLink));
+      });
+
+      const sections = ['hero', 'work', 'stack']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) {
+          setActive(visible[0].target.id);
+        }
+      }, { rootMargin: '-35% 0px -45% 0px', threshold: [0, 0.25, 0.5] });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon-dark').classList.toggle('hidden', isDark);
+      document.getElementById('theme-icon-light').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-label').textContent = isDark ? 'Paper' : 'Dark';
+    }
+
+    function initParallax() {
+      const hero = document.getElementById('hero');
+      const leftPart = document.getElementById('hero-name-left');
+      const rightPart = document.getElementById('hero-name-right');
+      if (!hero || !leftPart || !rightPart) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+
+      function updateSplitParallax() {
+        ticking = false;
+        if (reducedMotion) {
+          leftPart.style.transform = 'translate3d(0, 0, 0)';
+          rightPart.style.transform = 'translate3d(0, 0, 0)';
+          leftPart.style.opacity = '1';
+          rightPart.style.opacity = '1';
+          return;
+        }
+
+        const vw = window.innerWidth;
+        const vh = Math.max(hero.offsetHeight || window.innerHeight, 1);
+        const rect = hero.getBoundingClientRect();
+        const progress = Math.min(Math.max(-rect.top / vh, 0), 1);
+
+        const shift = vw * 0.30 * progress;
+        const opacity = Math.max(0, 1 - progress * 0.65);
+
+        leftPart.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out';
+        rightPart.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out';
+        leftPart.style.transform = `translate3d(${(-shift).toFixed(2)}px, 0, 0)`;
+        rightPart.style.transform = `translate3d(${shift.toFixed(2)}px, 0, 0)`;
+        leftPart.style.opacity = opacity.toFixed(3);
+        rightPart.style.opacity = opacity.toFixed(3);
+      }
+
+      updateSplitParallax();
+      window.addEventListener('resize', updateSplitParallax, { passive: true });
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateSplitParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    function initInkCanvas() {
+      const canvas = document.getElementById('ink-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let w = 0, h = 0, dpr = 1;
+      let time = 0;
+      let scrollP = 0;
+      let targetScrollP = 0;
+      const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: false };
+      const ripples = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function updateScrollTarget() {
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        targetScrollP = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      }
+
+      resize();
+      updateScrollTarget();
+      window.addEventListener('resize', () => { resize(); updateScrollTarget(); });
+      window.addEventListener('scroll', updateScrollTarget, { passive: true });
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.tx = e.clientX / Math.max(w, 1);
+        pointer.ty = e.clientY / Math.max(h, 1);
+        pointer.active = true;
+      });
+
+      document.addEventListener('mouseleave', () => {
+        pointer.tx = 0.5;
+        pointer.ty = 0.5;
+        pointer.active = false;
+      });
+
+      window.addEventListener('click', (e) => {
+        ripples.push({
+          x: e.clientX,
+          y: e.clientY,
+          r: 8,
+          maxR: Math.min(w, h) * 0.38,
+          alpha: 0.28,
+        });
+        if (ripples.length > 6) ripples.shift();
+      });
+
+      // Keyframe choreography across scroll progress (0 = Hero -> 1 = Contact/Footer)
+      const keyframes = [
+        { p: 0.00, cx: 0.50, cy: 0.48, aspectX: 1.00, aspectY: 1.00, rot: 0.00, waveAmp: 1.00, waveFreq: 3, intensity: 1.00 }, // Hero: centered orbital rings
+        { p: 0.24, cx: 0.78, cy: 0.40, aspectX: 1.45, aspectY: 0.72, rot: -0.38, waveAmp: 1.25, waveFreq: 2, intensity: 0.62 }, // Ethos -> Work top: sweeping right arc
+        { p: 0.54, cx: 0.22, cy: 0.54, aspectX: 0.78, aspectY: 1.35, rot: 0.42, waveAmp: 0.85, waveFreq: 4, intensity: 0.58 }, // Work -> About: tilted left constellation
+        { p: 0.78, cx: 0.72, cy: 0.42, aspectX: 1.30, aspectY: 0.82, rot: -0.22, waveAmp: 1.10, waveFreq: 3, intensity: 0.70 }, // Stack: dynamic right-center drift
+        { p: 1.00, cx: 0.50, cy: 0.64, aspectX: 1.75, aspectY: 0.62, rot: 0.00, waveAmp: 0.65, waveFreq: 2, intensity: 0.92 }, // Contact / Footer: wide serene horizon
+      ];
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function smoothstep(t) {
+        return t * t * (3 - 2 * t);
+      }
+
+      function sampleChoreography(p) {
+        for (let i = 0; i < keyframes.length - 1; i++) {
+          const a = keyframes[i];
+          const b = keyframes[i + 1];
+          if (p >= a.p && p <= b.p) {
+            const t = smoothstep((p - a.p) / Math.max(b.p - a.p, 0.0001));
+            return {
+              cx: lerp(a.cx, b.cx, t),
+              cy: lerp(a.cy, b.cy, t),
+              aspectX: lerp(a.aspectX, b.aspectX, t),
+              aspectY: lerp(a.aspectY, b.aspectY, t),
+              rot: lerp(a.rot, b.rot, t),
+              waveAmp: lerp(a.waveAmp, b.waveAmp, t),
+              waveFreq: lerp(a.waveFreq, b.waveFreq, t),
+              intensity: lerp(a.intensity, b.intensity, t),
+            };
+          }
+        }
+        return keyframes[keyframes.length - 1];
+      }
+
+      const ringCount = 7;
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+
+        // Smooth damping for both scroll parallax and cursor
+        scrollP += (targetScrollP - scrollP) * 0.065;
+        pointer.x += (pointer.tx - pointer.x) * 0.045;
+        pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+        const state = sampleChoreography(scrollP);
+        const cx = w * state.cx + (pointer.x - 0.5) * 44;
+        const cy = h * state.cy + (pointer.y - 0.5) * 34;
+        const baseR = Math.min(w, h) * 0.19;
+
+        // 1. Soft atmospheric radial ink wash following the parallax focal center
+        const wash = ctx.createRadialGradient(cx, cy, baseR * 0.15, cx, cy, Math.max(w, h) * 0.58);
+        const washScale = state.intensity;
+        if (isDark) {
+          wash.addColorStop(0, `rgba(216, 188, 134, ${0.11 * washScale})`);
+          wash.addColorStop(0.45, `rgba(216, 188, 134, ${0.035 * washScale})`);
+          wash.addColorStop(1, 'rgba(15, 15, 17, 0)');
+        } else {
+          wash.addColorStop(0, `rgba(17, 17, 17, ${0.055 * washScale})`);
+          wash.addColorStop(0.5, `rgba(17, 17, 17, ${0.02 * washScale})`);
+          wash.addColorStop(1, 'rgba(233, 233, 230, 0)');
+        }
+        ctx.fillStyle = wash;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Architectural axis hairlines rotating subtly with scroll choreography
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(state.rot * 0.5);
+        ctx.strokeStyle = isDark
+          ? `rgba(233, 233, 230, ${0.045 * state.intensity})`
+          : `rgba(17, 17, 17, ${0.045 * state.intensity})`;
+        ctx.lineWidth = 1;
+        const axisSpan = Math.max(w, h) * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, -axisSpan);
+        ctx.lineTo(0, axisSpan);
+        ctx.moveTo(-axisSpan, 0);
+        ctx.lineTo(axisSpan, 0);
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Multi-depth parallax topographic / orbital ink contours
+        const steps = 120;
+        const px = pointer.x * w;
+        const py = pointer.y * h;
+        const cosR = Math.cos(state.rot);
+        const sinR = Math.sin(state.rot);
+
+        for (let i = 0; i < ringCount; i++) {
+          const progress = i / (ringCount - 1);
+          const radius = baseR * (0.65 + i * 0.44);
+          const depthOffset = (i - 3) * (scrollP - 0.5) * -28; // inner vs outer ring vertical parallax separation
+          const ringCx = cx + (i - 3) * (pointer.x - 0.5) * -10;
+          const ringCy = cy + depthOffset + (i - 3) * (pointer.y - 0.5) * -8;
+
+          const alpha = (isDark ? (0.22 - progress * 0.14) : (0.13 - progress * 0.085)) * state.intensity;
+
+          ctx.save();
+          if (i === 3) {
+            // Subtle architectural dashed orbital track in mid-layer
+            ctx.setLineDash([4, 8]);
+          }
+
+          ctx.beginPath();
+          for (let s = 0; s <= steps; s++) {
+            const angle = (s / steps) * Math.PI * 2;
+            const wave1 = Math.sin(angle * Math.round(state.waveFreq) + time * 0.55 + i * 0.7) * (6 + i * 2.2) * state.waveAmp;
+            const wave2 = Math.cos(angle * 2 - time * 0.38 + i * 1.1 + scrollP * 2.5) * (4 + i * 1.6) * state.waveAmp;
+            let rx = (radius + wave1 + wave2) * state.aspectX;
+            let ry = (radius + wave1 + wave2) * state.aspectY;
+
+            // Rotated ellipse coordinates
+            const lx = Math.cos(angle) * rx;
+            const ly = Math.sin(angle) * ry;
+            let vx = ringCx + lx * cosR - ly * sinR;
+            let vy = ringCy + lx * sinR + ly * cosR;
+
+            // Gentle magnetic cursor warp
+            if (pointer.active) {
+              const dx = vx - px;
+              const dy = vy - py;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 220 && dist > 1) {
+                const pull = Math.pow(1 - dist / 220, 2) * 24;
+                vx += (dx / dist) * pull;
+                vy += (dy / dist) * pull;
+              }
+            }
+
+            if (s === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
+          }
+          ctx.closePath();
+
+          if (i === 1 && isDark) {
+            ctx.strokeStyle = `rgba(216, 188, 134, ${(alpha + 0.08 * state.intensity)})`;
+          } else {
+            ctx.strokeStyle = isDark
+              ? `rgba(233, 233, 230, ${alpha})`
+              : `rgba(17, 17, 17, ${alpha})`;
+          }
+          ctx.lineWidth = i === 1 ? 1.25 : 1;
+          ctx.stroke();
+          ctx.restore();
+
+          // Orbital marker dot on alternating rings
+          if (i % 2 === 1) {
+            const orbAngle = time * (0.22 - i * 0.02) * (i % 4 === 1 ? 1 : -1) + i * 1.4 + scrollP * 1.8;
+            const orbW1 = Math.sin(orbAngle * Math.round(state.waveFreq) + time * 0.55 + i * 0.7) * (6 + i * 2.2) * state.waveAmp;
+            const orbW2 = Math.cos(orbAngle * 2 - time * 0.38 + i * 1.1 + scrollP * 2.5) * (4 + i * 1.6) * state.waveAmp;
+            const orbR = radius + orbW1 + orbW2;
+            const olx = Math.cos(orbAngle) * orbR * state.aspectX;
+            const oly = Math.sin(orbAngle) * orbR * state.aspectY;
+            const ox = ringCx + olx * cosR - oly * sinR;
+            const oy = ringCy + olx * sinR + oly * cosR;
+
+            ctx.beginPath();
+            ctx.arc(ox, oy, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = isDark
+              ? `rgba(216, 188, 134, ${0.65 * state.intensity})`
+              : `rgba(17, 17, 17, ${0.35 * state.intensity})`;
+            ctx.fill();
+          }
+        }
+
+        // 4. Expanding editorial ink ripples on click
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += (rp.maxR - rp.r) * 0.045 + 1.2;
+          rp.alpha *= 0.965;
+          if (rp.alpha < 0.01) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = isDark
+            ? `rgba(216, 188, 134, ${rp.alpha})`
+            : `rgba(17, 17, 17, ${rp.alpha * 0.75})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        if (!reducedMotion) {
+          time += 0.012;
+          requestAnimationFrame(drawFrame);
+        }
+      }
+
+      drawFrame();
+    }
+
+    function initManuscriptScroll() {
+      const outer = document.getElementById('manuscript-outer');
+      const track = document.getElementById('manuscript-track');
+      const progressFill = document.getElementById('manuscript-progress-fill');
+      const counter = document.getElementById('manuscript-counter');
+      const chrome = document.getElementById('manuscript-chrome');
+      if (!outer || !track) return;
+
+      const panels = Array.from(track.querySelectorAll('.manuscript-panel'));
+      const cards = panels.map((p) => p.querySelector('.manuscript-card'));
+      const steps = Array.from(document.querySelectorAll('.manuscript-step'));
+      const total = panels.length;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let outerTop = 0;
+      let maxScroll = 1;
+      let maxShiftPx = 0;
+      let isDesktop = window.innerWidth >= 768;
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastActiveIdx = -1;
+      let lastTime = 0;
+      let rafId = null;
+
+      function measure() {
+        outerTop = window.scrollY + outer.getBoundingClientRect().top;
+        maxScroll = Math.max(1, outer.offsetHeight - window.innerHeight);
+        maxShiftPx = Math.max(0, (total - 1) * window.innerWidth);
+        isDesktop = window.innerWidth >= 768;
+      }
+
+      function computeTarget() {
+        const raw = (window.scrollY - outerTop) / maxScroll;
+        return Math.max(0, Math.min(1, raw));
+      }
+
+      function applyFrame(p) {
+        track.style.transform = `translate3d(-${(p * maxShiftPx).toFixed(2)}px, 0, 0)`;
+
+        if (progressFill) {
+          progressFill.style.transform = `scaleX(${p.toFixed(4)})`;
+        }
+
+        const activeIdx = Math.min(total - 1, Math.max(0, Math.round(p * (total - 1))));
+        if (activeIdx !== lastActiveIdx) {
+          lastActiveIdx = activeIdx;
+          if (counter) {
+            counter.textContent = `0${activeIdx + 1} / 0${total}`;
+          }
+          steps.forEach((btn, idx) => {
+            const isActive = idx === activeIdx;
+            btn.classList.toggle('opacity-100', isActive);
+            btn.classList.toggle('font-semibold', isActive);
+            btn.classList.toggle('opacity-40', !isActive);
+          });
+          if (chrome) {
+            const isInverted = panels[activeIdx] && panels[activeIdx].dataset.inverted === 'true';
+            chrome.classList.toggle('is-inverted', isInverted);
+          }
+        }
+
+        cards.forEach((card, idx) => {
+          if (!card) return;
+          if (!isDesktop) {
+            if (card.style.transform) card.style.transform = '';
+            return;
+          }
+          const baseTilt = parseFloat(card.dataset.tilt || '0');
+          const delta = p * (total - 1) - idx;
+          const rot = baseTilt + delta * 4.5;
+          card.style.transform = `translate3d(-50%, -50%, 0) rotate(${rot.toFixed(2)}deg)`;
+        });
+      }
+
+      function tick(now) {
+        rafId = null;
+        if (reducedMotion || total <= 1) return;
+
+        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+        lastTime = now;
+
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) < 0.00015) {
+          currentProgress = targetProgress;
+          applyFrame(currentProgress);
+          lastTime = 0;
+          return;
+        }
+
+        const alpha = 1 - Math.exp(-14 * dt);
+        currentProgress += diff * alpha;
+        applyFrame(currentProgress);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function onScroll() {
+        if (reducedMotion || total <= 1) return;
+        targetProgress = computeTarget();
+        if (!rafId) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function onResize() {
+        measure();
+        targetProgress = computeTarget();
+        currentProgress = targetProgress;
+        applyFrame(currentProgress);
+      }
+
+      steps.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (reducedMotion || total <= 1) return;
+          measure();
+          const idx = parseInt(btn.dataset.panel || '0', 10);
+          const targetY = outerTop + (idx / (total - 1)) * maxScroll;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        });
+      });
+
+      measure();
+      targetProgress = computeTarget();
+      currentProgress = targetProgress;
+      applyFrame(currentProgress);
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(onResize);
+      }
+    }
+
+    const projectDetails = {
+      nidhikosh: {
+        category: '01 / ANDROID & KOTLIN',
+        title: 'Nidhikosh',
+        description: 'Zero-cloud mutual fund portfolio app built with Kotlin & Jetpack Compose. All NAV parsing, XIRR calculations, and portfolio analytics execute 100% locally on-device.',
+        highlights: ['Zero cloud sync & zero telemetry SDKs', 'Sub-second on-device XIRR & asset allocation'],
+        stack: ['Kotlin', 'Jetpack Compose', 'SQLite']
+      },
+      docwise: {
+        category: '02 / AI ACCESSIBILITY',
+        title: 'DocWise',
+        description: 'Full-stack AI document accessibility platform recognized among Top 52 teams at Srishti State Hackathon. Converts dense PDFs into structured, screen-reader-ready formats and audio.',
+        highlights: ['Top 52 teams at Srishti State Hackathon', 'Automated layout parsing + WCAG contrast & audio'],
+        stack: ['Python', 'FastAPI', 'AI / OCR']
+      },
+      nebuladl: {
+        category: '03 / SELF-HOSTED ENGINE',
+        title: 'NebulaDL',
+        description: 'Dockerized FastAPI & WebSockets media engine engineered for low-overhead edge hardware and Raspberry Pi deployments.',
+        highlights: ['Real-time WebSocket progress streaming', 'Single-command ARM64 Docker deployment'],
+        stack: ['FastAPI', 'WebSockets', 'Docker']
+      },
+      jukebox: {
+        category: '04 / LOCAL SLM AUDIO',
+        title: 'Earth Information Jukebox',
+        description: 'NASA Space Apps project powered by an on-device Qwen 3B Small Language Model via Ollama, synthesizing Earth observation telemetry into concise audio briefings.',
+        highlights: ['100% offline inference via Ollama + Qwen 3B', 'End-to-end telemetry-to-audio pipeline'],
+        stack: ['Ollama', 'Qwen 3B', 'Python']
+      }
+    };
+
+    function openProjectModal(id) {
+      const d = projectDetails[id];
+      if (!d) return;
+      document.getElementById('modal-category').textContent = d.category;
+      document.getElementById('modal-title').textContent = d.title;
+      document.getElementById('modal-description').textContent = d.description;
+      document.getElementById('modal-highlights').innerHTML = d.highlights.map(h => `<p class="font-body text-body-md text-ink dark:text-night-ink">&bull; ${h}</p>`).join('');
+      document.getElementById('modal-stack').textContent = d.stack.join(' / ');
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    function copyEmail() {
+      if (navigator.clipboard) navigator.clipboard.writeText('hello@advaitvarma.dev').catch(() => {});
+      document.getElementById('email-icon-default').classList.add('hidden');
+      document.getElementById('email-icon-copied').classList.remove('hidden');
+      document.getElementById('email-btn-label').textContent = 'Copied hello@advaitvarma.dev';
+      setTimeout(() => {
+        document.getElementById('email-icon-default').classList.remove('hidden');
+        document.getElementById('email-icon-copied').classList.add('hidden');
+        document.getElementById('email-btn-label').textContent = 'Copy Email — hello@advaitvarma.dev';
+      }, 2200);
+    }
+  </script>
+
+
+</body></html>
